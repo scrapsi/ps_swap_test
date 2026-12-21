@@ -6,7 +6,7 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 10:48:32 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/21 09:27:35 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/21 09:33:58 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,14 +55,14 @@ int	sort_simple(t_stack *stack_a, t_stack *stack_b, t_count *count, int size)
 	int	j;
 
 	j = 0;
-	while (j < size)
+	while (j < size - 1)
 	{
 		bring_to_top(stack_a, count, find_smallest_pos(stack_a));
 		pb(stack_a, stack_b, count);
 		j++;
 	}
 	i = 0;
-	while (i < size)
+	while (i < size - 1)
 	{
 		pa(stack_a, stack_b, count);
 		i++;
