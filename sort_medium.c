@@ -6,7 +6,7 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 10:48:35 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/20 21:21:59 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/21 09:22:17 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,6 @@ static int	find_smallest(t_stack *stack_a)
 {
 	int	i;
 	int	little;
-	int	little_pos;
 
 	i = 0;
 	little = stack_a->data[i];
@@ -35,18 +34,13 @@ static int	find_max(t_stack *stack_a)
 {
 	int	i;
 	int	max;
-	int	max_pos;
 
 	i = 0;
 	max = stack_a->data[i];
-	max_pos = 0;
 	while (i < stack_a->size)
 	{
-		if (stack_a->data[i] > max_pos)
-		{
+		if (stack_a->data[i] > max)
 			max = stack_a->data[i];
-			max_pos = i;
-		}
 		i++;
 	}
 	return (max);
@@ -57,16 +51,13 @@ int	**get_packets(t_stack *stack_a, t_stack *stack_b, t_count *count, int size)
 	t_stack	**packets;
 	int	*packets_pos;
 	int	bucket_count;
-	int	bucket_size;
+	long	bucket_size;
 	int	bucket_pos;
 	int	max;
 	int	min;
-	int	pos;
 	int	i;
 	int	j;
 
-	(void)stack_b;
-	pos = 0;
 	i = 0;
 	j = 0;
 	max = find_max(stack_a);
@@ -77,29 +68,28 @@ int	**get_packets(t_stack *stack_a, t_stack *stack_b, t_count *count, int size)
 	if (bucket_count * bucket_count < size)
 		bucket_count++;
 	printf("bucket_count %d\n", bucket_count);
-	bucket_size = ((max - min) / bucket_count);
-	if (bucket_size * bucket_count + min < max)
-		bucket_size++;
-	printf("bucket_size %d\n", bucket_size);
 	if (!bucket_count)
 		return (NULL);
+	bucket_size = ((long)max - min) / bucket_count + 1;
+	printf("bucket_size %ld\n", bucket_size);
 	packets_pos = malloc(sizeof(int) * bucket_count);
-	ps_memset(packets_pos, 0, bucket_count * sizeof(int));
 	if (!packets_pos)
 		return (NULL);
+	ps_memset(packets_pos, 0, bucket_count * sizeof(int));
 	packets = malloc(sizeof(t_stack *) * bucket_count);
 	if (!packets)
 		return (NULL);
 	while (i < bucket_count)
 	{
 		packets[i] = malloc(sizeof(t_stack));
-		packets[i]->data = malloc(sizeof(int) * bucket_count);
+		packets[i]->data = malloc(sizeof(int) * stack_a->size);
+		packets[i]->size = 0;
 		i++;
 	}
 	i = 0;
-	while (i < stack_a->size - 1)
+	while (i < stack_a->size)
 	{
-		bucket_pos = (stack_a->data[i] - min) / bucket_size;
+		bucket_pos = ((long)stack_a->data[i] - min) / bucket_size;
 		//printf("i %d\n", i);
 		//printf("bucket_pos %d\n", bucket_pos);
 		//printf("packets_pos[bucket_pos] %d\n", packets_pos[bucket_pos]);
