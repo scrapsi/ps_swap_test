@@ -6,7 +6,7 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 12:59:11 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/20 21:05:43 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/10 17:28:45 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,4 +80,3 @@ void	*ps_memset(void *s, int c, size_t n)
 	}
 	return (s);
 }
-

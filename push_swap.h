@@ -6,7 +6,7 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 13:14:09 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/20 21:01:28 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/23 20:34:22 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -100,6 +100,9 @@ void		free_tab(char **tab);
 int			ps_count_words(const char *str, char c);
 char		**ps_split(char const *str, char c);
 
-int			**get_packets(t_stack *stack_a, t_stack *stack_b, t_count *count, int size);
+void		sort_to_stack(t_stack *stack_a, t_stack *stack_b, t_count *count,
+				int size);
+
+// char		**get_packets(t_stack *stack_a, t_stack *stack_b, int size);
 
 #endif

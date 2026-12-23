@@ -6,7 +6,7 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 16:31:13 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/20 19:28:53 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/21 16:08:54 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,9 @@
 
 static int	display_disorder(long disorder)
 {
-	if (ps_putstr_fd("[bench] disorder: ", 2) == -1 || ps_putnbr_fd(disorder
-			/ 100, 2) == -1 || ps_putchar_fd('.', 2) == -1)
+	if (ps_putstr_fd("[bench] disorder: ", 2) == -1
+		|| ps_putnbr_fd(disorder / 100, 2) == -1
+		|| ps_putchar_fd('.', 2) == -1)
 		return (-1);
 	if (disorder % 100 < 10 && ps_putchar_fd('0', 2) == -1)
 		return (-1);
@@ -51,8 +52,8 @@ static int	display_strategy(int strategy, long disorder)
 	if (ps_putstr_fd("[bench] strategy: ", 2) == -1
 		|| ps_putstr_fd(name, 2) == -1
 		|| ps_putstr_fd(" / ", 2) == -1
-		|| ps_putstr_fd(complexity(strategy), 2) == -1
-		|| ps_putstr_fd("\n", 2) == -1)
+		|| ps_putstr_fd(complexity(strategy),
+			2) == -1 || ps_putstr_fd("\n", 2) == -1)
 		return (-1);
 	return (0);
 }
@@ -66,9 +67,8 @@ static int	display_total(t_count *count)
 	total = count->sa + count->sb + count->ss + count->pa + count->pb
 		+ count->ra + count->rb + count->rr + count->rra + count->rrb
 		+ count->rrr;
-	if (ps_putstr_fd("[bench] total_ops: ", 2) == -1
-		|| ps_putnbr_fd(total, 2) == -1
-		|| ps_putstr_fd("\n", 2) == -1)
+	if (ps_putstr_fd("[bench] total_ops: ", 2) == -1 || ps_putnbr_fd(total,
+			2) == -1 || ps_putstr_fd("\n", 2) == -1)
 		return (-1);
 	return (0);
 }

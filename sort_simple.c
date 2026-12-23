@@ -6,13 +6,13 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 10:48:32 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/20 21:27:38 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/23 20:47:32 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static int	find_smallest(t_stack *stack_a)
+static int	find_smallest_pos(t_stack *stack_a)
 {
 	int	i;
 	int	little;
@@ -33,32 +33,47 @@ static int	find_smallest(t_stack *stack_a)
 	return (little_pos);
 }
 
-int	sort_simple(t_stack *stack_a, t_stack *stack_b, t_count *count, int size)
+static void	bring_to_top(t_stack *stack_a, t_count *count, int pos)
 {
-	int	i;
+	if (pos == 1)
+		sa(stack_a, count);
+	else if (pos <= stack_a->size / 2)
+	{
+		while (pos-- > 0)
+			ra(stack_a, count);
+	}
+	else
+	{
+		while (pos++ < stack_a->size)
+			rra(stack_a, count);
+	}
+}
+
+void	sort_to_stack(t_stack *stack_a, t_stack *stack_b, t_count *count,
+		int size)
+{
 	int	j;
-	int	little_pos;
 
 	j = 0;
 	while (j < size)
 	{
-		little_pos = find_smallest(stack_a);
-		if (little_pos > 1)
-		{
-			while (little_pos < stack_a->size)
-			{
-				rra(stack_a, count);
-				little_pos++;
-			}
-		}
+		bring_to_top(stack_a, count, find_smallest_pos(stack_a));
 		pb(stack_a, stack_b, count);
 		j++;
 	}
+}
+
+int	sort_simple(t_stack *stack_a, t_stack *stack_b, t_count *count, int size)
+{
+	int	i;
+
+	sort_to_stack(stack_a, stack_b, count, size);
 	i = 0;
-	while (i < size)
+	while (i < size - 1)
 	{
 		pa(stack_a, stack_b, count);
 		i++;
 	}
+	i = 0;
 	return (0);
 }
