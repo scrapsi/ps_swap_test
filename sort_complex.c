@@ -11,7 +11,6 @@
 /* ************************************************************************** */
 
 #include "push_swap.h"
-#include <stdio.h>
 
 static int	bits_max(int biggest)
 {
@@ -23,34 +22,12 @@ static int	bits_max(int biggest)
 	return (i);
 }
 
-static int	get_rank(t_stack *stack_a, t_stack *stack_b)
+void	sort_complex(t_stack *stack_a, t_stack *stack_b, t_count *count,
+		int size)
 {
-	int	rank;
+	int	bits_num;
 	int	i;
-
-	rank = 0;
-	i = 1;
-	while (i < stack_a->size)
-	{
-		if (stack_a->data[i] < stack_a->data[0])
-			rank++;
-		i++;
-	}
-	i = 0;
-	while (i < stack_b->size)
-	{
-		if (stack_b->data[i] < stack_a->data[0])
-			rank++;
-		i++;
-	}
-	return (rank);
-}
-
-int	sort_complex(t_stack *stack_a, t_stack *stack_b, t_count *count, int size)
-{
-	int bits_num;
-	int i;
-	int j;
+	int	j;
 
 	bits_num = bits_max(size - 1);
 	i = 0;

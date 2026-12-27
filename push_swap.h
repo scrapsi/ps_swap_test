@@ -70,14 +70,18 @@ int			rrb(t_stack *stack_b, t_count *count);
 int			rrr(t_stack *stack_a, t_stack *stack_b, t_count *count);
 
 long		calcul_disorder(int *values, int size);
-int			calcul_sqrt(int nb);
 int			adaptative_sort(int disorder);
 
-int			sort_simple(t_stack *stack_a, t_stack *stack_b, t_count *count,
+int			is_sorted(t_stack *stack);
+int			get_rank(t_stack *stack_a, t_stack *stack_b);
+int			calcul_sqrt(int nb);
+
+void		sort_small(t_stack *stack_a, t_count *count);
+void		sort_simple(t_stack *stack_a, t_stack *stack_b, t_count *count,
 				int size);
-int			sort_medium(t_stack *stack_a, t_stack *stack_b, t_count *count,
+void		sort_medium(t_stack *stack_a, t_stack *stack_b, t_count *count,
 				int size);
-int			sort_complex(t_stack *stack_a, t_stack *stack_b, t_count *count,
+void		sort_complex(t_stack *stack_a, t_stack *stack_b, t_count *count,
 				int size);
 
 void		display_bench(t_count *count, char **av, long disorder);
@@ -102,7 +106,5 @@ char		**ps_split(char const *str, char c);
 
 void		sort_to_stack(t_stack *stack_a, t_stack *stack_b, t_count *count,
 				int size);
-
-// char		**get_packets(t_stack *stack_a, t_stack *stack_b, int size);
 
 #endif

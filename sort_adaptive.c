@@ -39,18 +39,6 @@ long	calcul_disorder(int *values, int size)
 	return (mistakes * 10000 / total_pairs);
 }
 
-int	calcul_sqrt(int nb)
-{
-	int	sqrt;
-
-	sqrt = 0;
-	if (nb <= 0)
-		return (0);
-	while ((sqrt + 1) * (sqrt + 1) <= nb)
-		sqrt++;
-	return (sqrt);
-}
-
 int	adaptative_sort(int disorder)
 {
 	if (disorder < 20)

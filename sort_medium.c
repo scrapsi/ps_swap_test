@@ -75,7 +75,8 @@ int	get_bucket_count(int size)
 	return (bucket_count);
 }
 
-int	sort_medium(t_stack *stack_a, t_stack *stack_b, t_count *count, int size)
+void	sort_medium(t_stack *stack_a, t_stack *stack_b, t_count *count,
+		int size)
 {
 	int i;
 	int j;

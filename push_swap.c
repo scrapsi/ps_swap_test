@@ -6,7 +6,7 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 13:17:53 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/23 20:37:00 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/27 14:24:54 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,6 +26,19 @@ static int	init_stacks(t_stack **stack_a, t_stack **stack_b, char **av)
 	return (0);
 }
 
+static void	run_sort(t_stack *stack_a, t_stack *stack_b, t_count *count,
+		int flag)
+{
+	if (stack_a->size <= 3)
+		sort_small(stack_a, count);
+	else if (flag == 3)
+		sort_simple(stack_a, stack_b, count, stack_a->size);
+	else if (flag == 4)
+		sort_medium(stack_a, stack_b, count, stack_a->size);
+	else if (flag == 5)
+		sort_complex(stack_a, stack_b, count, stack_a->size);
+}
+
 int	push_swap(int ac, char **av)
 {
 	int		flag;
@@ -43,12 +56,8 @@ int	push_swap(int ac, char **av)
 	flag = get_strategy(av);
 	if (flag == 2)
 		flag = adaptative_sort(disorder / 100);
-	if (flag == 3)
-		sort_simple(stack_a, stack_b, &count, stack_a->size);
-	else if (flag == 4)
-		sort_medium(stack_a, stack_b, &count, stack_a->size);
-	else if (flag == 5)
-		sort_complex(stack_a, stack_b, &count, stack_a->size);
+	if (!is_sorted(stack_a))
+		run_sort(stack_a, stack_b, &count, flag);
 	if (has_bench(av) == 0)
 		display_bench(&count, av, disorder);
 	return (free_stacks(stack_a, stack_b, 0));

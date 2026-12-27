@@ -63,7 +63,8 @@ void	sort_to_stack(t_stack *stack_a, t_stack *stack_b, t_count *count,
 	}
 }
 
-int	sort_simple(t_stack *stack_a, t_stack *stack_b, t_count *count, int size)
+void	sort_simple(t_stack *stack_a, t_stack *stack_b, t_count *count,
+		int size)
 {
 	int	i;
 
@@ -74,5 +75,20 @@ int	sort_simple(t_stack *stack_a, t_stack *stack_b, t_count *count, int size)
 		pa(stack_a, stack_b, count);
 		i++;
 	}
-	return (0);
+}
+
+void	sort_small(t_stack *stack_a, t_count *count)
+{
+	int	*data;
+
+	data = stack_a->data;
+	if (stack_a->size == 3)
+	{
+		if (data[0] > data[1] && data[0] > data[2])
+			ra(stack_a, count);
+		else if (data[1] > data[0] && data[1] > data[2])
+			rra(stack_a, count);
+	}
+	if (stack_a->size > 1 && data[0] > data[1])
+		sa(stack_a, count);
 }
