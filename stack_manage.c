@@ -6,13 +6,13 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 12:03:43 by abeaudoi          #+#    #+#             */
-/*   Updated: 2026/12/11 09:52:06 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/27 14:28:37 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-t_stack	*init_stack_a(int size, char **nums)
+static t_stack	*init_stack_a(int size, char **nums)
 {
 	t_stack	*stack_a;
 	int		i;

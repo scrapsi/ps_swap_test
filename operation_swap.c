@@ -6,7 +6,7 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 09:05:16 by abeaudoi          #+#    #+#             */
-/*   Updated: 2026/12/11 15:33:49 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/27 14:28:11 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,10 @@ int	sa(t_stack *stack_a, t_count *count)
 		return (1);
 	count->sa++;
 	if (ps_putstr_fd("sa\n", 1) == -1)
+	{
+		count->write_error = 1;
 		return (-1);
+	}
 	return (0);
 }
 
@@ -40,7 +43,10 @@ int	sb(t_stack *stack_b, t_count *count)
 		return (1);
 	count->sb++;
 	if (ps_putstr_fd("sb\n", 1) == -1)
+	{
+		count->write_error = 1;
 		return (-1);
+	}
 	return (0);
 }
 
@@ -57,6 +63,9 @@ int	ss(t_stack *stack_a, t_stack *stack_b, t_count *count)
 		return (1);
 	count->ss++;
 	if (ps_putstr_fd("ss\n", 1) == -1)
+	{
+		count->write_error = 1;
 		return (-1);
+	}
 	return (0);
 }

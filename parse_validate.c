@@ -6,7 +6,7 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 14:07:28 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/11 09:57:49 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/27 14:28:15 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,7 @@ static int	is_invalid(char *str)
 	return (0);
 }
 
-int	check_numbers(char **nums)
+static int	check_numbers(char **nums)
 {
 	int	i;
 	int	j;

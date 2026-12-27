@@ -60,7 +60,7 @@ int	push_swap(int ac, char **av)
 		run_sort(stack_a, stack_b, &count, flag);
 	if (has_bench(av) == 0)
 		display_bench(&count, av, disorder);
-	return (free_stacks(stack_a, stack_b, 0));
+	return (free_stacks(stack_a, stack_b, count.write_error));
 }
 
 int	main(int ac, char **av)

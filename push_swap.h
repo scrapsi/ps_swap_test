@@ -6,7 +6,7 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 13:14:09 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/23 20:34:22 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/27 14:28:25 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,6 +34,7 @@ typedef struct s_operation
 	long	rra;
 	long	rrb;
 	long	rrr;
+	int		write_error;
 }			t_count;
 
 int			push_swap(int ac, char **av);
@@ -45,10 +46,8 @@ int			get_strategy(char **av);
 int			count_numbers(int pos, char **av);
 char		**get_numbers(int pos, char **av);
 
-int			check_numbers(char **nums);
 int			validate_input(int ac, char **av);
 
-t_stack		*init_stack_a(int size, char **nums);
 t_stack		*init_stack_b(int size);
 void		free_stack(t_stack *stack);
 t_stack		*build_stack_a(char **av);

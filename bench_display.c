@@ -75,8 +75,9 @@ static int	display_total(t_count *count)
 
 void	display_bench(t_count *count, char **av, long disorder)
 {
-	display_disorder(disorder);
-	display_strategy(get_strategy(av), disorder);
-	display_total(count);
-	display_all_methods(count);
+	if (display_disorder(disorder) == -1
+		|| display_strategy(get_strategy(av), disorder) == -1
+		|| display_total(count) == -1
+		|| display_all_methods(count) == -1)
+		count->write_error = 1;
 }
