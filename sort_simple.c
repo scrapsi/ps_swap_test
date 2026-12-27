@@ -69,11 +69,10 @@ int	sort_simple(t_stack *stack_a, t_stack *stack_b, t_count *count, int size)
 
 	sort_to_stack(stack_a, stack_b, count, size);
 	i = 0;
-	while (i < size - 1)
+	while (i < size)
 	{
 		pa(stack_a, stack_b, count);
 		i++;
 	}
-	i = 0;
 	return (0);
 }
