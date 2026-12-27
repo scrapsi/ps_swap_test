@@ -6,13 +6,13 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 10:48:37 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/27 14:33:52 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/27 22:34:45 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static int	bits_max(int biggest)
+static int	count_bits(int biggest)
 {
 	int	i;
 
@@ -22,14 +22,15 @@ static int	bits_max(int biggest)
 	return (i);
 }
 
-void	sort_complex(t_stack *stack_a, t_stack *stack_b, t_count *count,
-		int size)
+void	sort_complex(t_stack *stack_a, t_stack *stack_b, t_count *count)
 {
+	int	size;
 	int	bits_num;
 	int	i;
 	int	j;
 
-	bits_num = bits_max(size - 1);
+	size = stack_a->size;
+	bits_num = count_bits(size - 1);
 	i = 0;
 	while (i < bits_num)
 	{

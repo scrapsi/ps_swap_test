@@ -6,7 +6,7 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 13:14:09 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/27 14:33:50 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/27 22:34:41 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,13 +15,19 @@
 
 # include <stdlib.h>
 
+# define NO_STRATEGY 1
+# define ADAPTIVE 2
+# define SIMPLE 3
+# define MEDIUM 4
+# define COMPLEX 5
+
 typedef struct s_stack
 {
 	int		*data;
 	int		size;
 }			t_stack;
 
-typedef struct s_operation
+typedef struct s_count
 {
 	long	sa;
 	long	sb;
@@ -69,19 +75,18 @@ int			rrb(t_stack *stack_b, t_count *count);
 int			rrr(t_stack *stack_a, t_stack *stack_b, t_count *count);
 
 long		calcul_disorder(int *values, int size);
-int			adaptative_sort(int disorder);
+int			choose_strategy(int disorder);
 
 int			is_sorted(t_stack *stack);
 int			get_rank(t_stack *stack_a, t_stack *stack_b);
 int			calcul_sqrt(int nb);
 
 void		sort_small(t_stack *stack_a, t_count *count);
-void		sort_simple(t_stack *stack_a, t_stack *stack_b, t_count *count,
-				int size);
-void		sort_medium(t_stack *stack_a, t_stack *stack_b, t_count *count,
-				int size);
-void		sort_complex(t_stack *stack_a, t_stack *stack_b, t_count *count,
-				int size);
+void		push_smallest_first(t_stack *stack_a, t_stack *stack_b,
+				t_count *count);
+void		sort_simple(t_stack *stack_a, t_stack *stack_b, t_count *count);
+void		sort_medium(t_stack *stack_a, t_stack *stack_b, t_count *count);
+void		sort_complex(t_stack *stack_a, t_stack *stack_b, t_count *count);
 
 void		display_bench(t_count *count, char **av, long disorder);
 
@@ -102,8 +107,5 @@ void		free_tab(char **tab);
 
 int			ps_count_words(const char *str, char c);
 char		**ps_split(char const *str, char c);
-
-void		sort_to_stack(t_stack *stack_a, t_stack *stack_b, t_count *count,
-				int size);
 
 #endif

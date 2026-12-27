@@ -6,7 +6,7 @@
 #    By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/13 14:42:30 by baantoin          #+#    #+#              #
-#    Updated: 2026/12/27 14:34:15 by baantoin         ###   ########.fr        #
+#    Updated: 2026/12/27 22:34:43 by baantoin         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -31,6 +31,7 @@ SRC_OPS		= operation_swap.c \
 			  operation_reverse_rotate.c
 
 SRC_SORT	= sort_adaptive.c \
+			  sort_small.c \
 			  sort_simple.c \
 			  sort_medium.c \
 			  sort_complex.c

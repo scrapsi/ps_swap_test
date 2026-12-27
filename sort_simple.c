@@ -6,7 +6,7 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 10:48:32 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/27 14:33:53 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/27 22:34:40 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,11 +49,12 @@ static void	bring_to_top(t_stack *stack_a, t_count *count, int pos)
 	}
 }
 
-void	sort_to_stack(t_stack *stack_a, t_stack *stack_b, t_count *count,
-		int size)
+void	push_smallest_first(t_stack *stack_a, t_stack *stack_b, t_count *count)
 {
+	int	size;
 	int	j;
 
+	size = stack_a->size;
 	j = 0;
 	while (j < size)
 	{
@@ -63,32 +64,17 @@ void	sort_to_stack(t_stack *stack_a, t_stack *stack_b, t_count *count,
 	}
 }
 
-void	sort_simple(t_stack *stack_a, t_stack *stack_b, t_count *count,
-		int size)
+void	sort_simple(t_stack *stack_a, t_stack *stack_b, t_count *count)
 {
+	int	size;
 	int	i;
 
-	sort_to_stack(stack_a, stack_b, count, size);
+	size = stack_a->size;
+	push_smallest_first(stack_a, stack_b, count);
 	i = 0;
 	while (i < size)
 	{
 		pa(stack_a, stack_b, count);
 		i++;
 	}
-}
-
-void	sort_small(t_stack *stack_a, t_count *count)
-{
-	int	*data;
-
-	data = stack_a->data;
-	if (stack_a->size == 3)
-	{
-		if (data[0] > data[1] && data[0] > data[2])
-			ra(stack_a, count);
-		else if (data[1] > data[0] && data[1] > data[2])
-			rra(stack_a, count);
-	}
-	if (stack_a->size > 1 && data[0] > data[1])
-		sa(stack_a, count);
 }
